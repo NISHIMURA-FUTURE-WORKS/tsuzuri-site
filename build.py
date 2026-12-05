@@ -4,7 +4,7 @@
 文を直したら python3 build.py を実行し、できた HTML もコミットする。"""
 import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
-FORM_URL = ""
+FORM_URL = "https://forms.gle/jKrqf7cemWuPbyhd9"
 ENACTED = "2026年12月5日"
 APP = "綴り"
 OWNER = "西村未来製作所"
