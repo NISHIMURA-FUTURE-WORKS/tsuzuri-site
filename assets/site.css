@@ -1,0 +1,126 @@
+/*
+  綴りの公開サイトの共通スタイル。
+  色はアプリの 03_ui-design.md 3.1 のトークン（ts.*）に合わせる。ライト＝生成りの紙、ダーク＝夜の机。
+  書体はシステムのものだけ（ウェブフォントは読み込まない）。見出しは明朝、本文は角ゴシック。
+*/
+:root {
+  color-scheme: light dark;
+  --paper: #F6F3EC;
+  --slip: #FFFFFF;
+  --fill: #EFEBE3;
+  --line: rgba(29, 27, 24, 0.16);
+  --ink: #1D1B18;
+  --ink2: #5C5750;
+  --on-ink: #F6F3EC;
+  --accent: #2A4F8F;
+  --income: #24693A;
+  --shadow: 0 1px 2px rgba(58, 46, 31, 0.08), 0 6px 16px rgba(58, 46, 31, 0.06);
+  --measure: 40rem;
+  --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "New York", ui-serif, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151412;
+    --slip: #24221E;
+    --fill: #2E2B26;
+    --line: rgba(242, 238, 230, 0.16);
+    --ink: #F2EEE6;
+    --ink2: #B5AEA3;
+    --on-ink: #151412;
+    --accent: #9DB8EE;
+    --income: #7FCB92;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.85;
+  font-feature-settings: "palt" 0;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: absolute; left: -999px; top: 0; }
+.skip-link:focus { left: 16px; top: 16px; background: var(--slip); padding: 8px 12px; z-index: 10; }
+
+.wrap {
+  max-width: calc(var(--measure) + 32px);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* 上部: 帳面の表紙。左に綴じ目（ミシン目の点線） */
+.site-header { padding-block: 28px 8px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 600; font-size: 1.125rem; letter-spacing: 0.08em; }
+.brand-mark { width: 30px; height: 30px; flex: none; }
+.cover {
+  position: relative;
+  margin-top: 20px;
+  background: var(--slip);
+  box-shadow: var(--shadow);
+  border-radius: 4px;
+  padding: 28px 24px 24px 40px;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  left: 18px; top: 14px; bottom: 14px;
+  border-left: 1.5px dashed var(--line);
+}
+.page-title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem); line-height: 1.4; margin: 0; text-wrap: balance; letter-spacing: 0.04em; }
+.page-lead { margin: 6px 0 0; color: var(--ink2); font-size: 0.9375rem; }
+
+main { padding-block: 24px 40px; }
+main h2 {
+  font-family: var(--serif); font-weight: 600; font-size: 1.25rem; line-height: 1.5;
+  margin: 2.4em 0 0.6em; padding-bottom: 6px; border-bottom: 1px solid var(--line); text-wrap: balance;
+}
+main h3 { font-size: 1rem; margin: 1.8em 0 0.3em; }
+main p, main li { max-width: var(--measure); }
+main ul, main ol { padding-left: 1.4em; }
+main li + li { margin-top: 0.35em; }
+.small { font-size: 0.8125rem; color: var(--ink2); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* 要点: 伝票のカード */
+.summary { background: var(--slip); box-shadow: var(--shadow); border-radius: 4px; padding: 4px 20px 12px; margin-top: 16px; }
+.summary h2 { border: 0; margin-top: 0.8em; }
+
+.toc { margin-top: 24px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 4px; }
+.toc p { margin: 0 0 4px; font-weight: 600; font-size: 0.875rem; color: var(--ink2); letter-spacing: 0.06em; }
+.toc ol { margin: 0; font-size: 0.9375rem; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; min-width: 28rem; font-size: 0.9375rem; background: var(--slip); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 0.8125rem; color: var(--ink2); letter-spacing: 0.06em; background: var(--fill); }
+tbody th { white-space: nowrap; font-weight: 600; }
+
+/* 価格: 印字された伝票の1行 */
+.price-slip { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; background: var(--slip); box-shadow: var(--shadow); border-radius: 4px; padding: 14px 20px; max-width: var(--measure); margin: 12px 0; }
+.price-slip .amount { font-family: var(--mono); font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+
+.button {
+  display: inline-block; background: var(--ink); color: var(--on-ink); text-decoration: none;
+  padding: 12px 22px; border-radius: 999px; font-weight: 600; min-height: 44px;
+}
+.notice { background: var(--fill); border-radius: 4px; padding: 12px 16px; }
+
+.links { list-style: none; padding: 0; display: grid; gap: 10px; max-width: var(--measure); }
+.links a { display: block; background: var(--slip); box-shadow: var(--shadow); border-radius: 4px; padding: 14px 18px; text-decoration: none; color: var(--ink); }
+.links a span { display: block; font-size: 0.8125rem; color: var(--ink2); }
+
+.site-footer { border-top: 1px solid var(--line); padding-block: 20px 32px; font-size: 0.875rem; color: var(--ink2); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.site-footer a { color: var(--ink2); }
+.site-footer a[aria-current="page"] { color: var(--ink); font-weight: 600; text-decoration: none; }
+.site-footer p { margin: 12px 0 0; }
